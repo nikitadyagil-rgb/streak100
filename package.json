@@ -1,0 +1,28 @@
+{
+  "name": "streak100",
+  "version": "1.0.0",
+  "description": "Series 100: daily goal streak tracker (Capacitor Android)",
+  "scripts": {
+    "test": "node --test tests/logic.test.js tests/smoke.test.js",
+    "test:cov": "node --test --experimental-test-coverage tests/logic.test.js tests/smoke.test.js",
+    "sync": "cap sync android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capgo/capacitor-health": "^8.13.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.5"
+  },
+  "private": true
+}

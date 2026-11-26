@@ -1,0 +1,9 @@
+{
+  "appId": "app.streak100",
+  "appName": "Серия 100",
+  "webDir": "www",
+  "backgroundColor": "#0a0b10",
+  "android": {
+    "allowMixedContent": false
+  }
+}

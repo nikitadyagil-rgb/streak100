@@ -1,7 +1,8 @@
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
 
 // one place to bump: versionCode is derived from it (1.2.3 -> 10203) so the in-app updater always sees a higher code
-def appVersion = "1.0.0"
+def appVersion = "1.0.1"
 def appVersionCode = appVersion.tokenize('.').with { it[0].toInteger() * 10000 + it[1].toInteger() * 100 + it[2].toInteger() }
 
 def keystoreProps = new Properties()
@@ -10,6 +11,7 @@ if (keystoreFile.exists()) { keystoreFile.withInputStream { keystoreProps.load(i
 
 android {
     namespace = "app.streak100"
+    kotlinOptions { jvmTarget = "21" }
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "app.streak100"
@@ -55,6 +57,8 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

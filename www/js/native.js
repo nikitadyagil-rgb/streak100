@@ -117,6 +117,19 @@ const Native = (() => {
     if (LN && LN.changeExactNotificationSetting) await LN.changeExactNotificationSetting();
   }
 
+  /* ---- quiet steps check before reminders: native alarms (5 minutes before each reminder) ---- */
+  async function bgConfigure(cfg) {
+    const B = plugin('Background');
+    if (B) await B.configure(cfg);
+  }
+  async function bgStatus() {
+    const B = plugin('Background');
+    if (!B) return { none: true, exact: true };
+    try { return await B.status(); } catch (_) { return { available: false, backgroundGranted: false, exact: true }; }
+  }
+  async function bgRequest() { const B = plugin('Background'); if (B) await B.requestBackground(); }
+  async function openExact() { const B = plugin('Background'); if (B) await B.openExactSettings(); }
+
   /* ---- updates from GitHub Releases ---- */
   async function checkUpdate() {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
@@ -141,6 +154,7 @@ const Native = (() => {
     isNative, init, getVersion, onResume, onBack, exitApp,
     healthAvailable, healthCheck, healthRequest, stepsByDay,
     notifPermission, notifCancelAll, notifSchedule, exactStatus, exactRequest,
+    bgConfigure, bgStatus, bgRequest, openExact,
     checkUpdate, installUpdate,
   };
 })();

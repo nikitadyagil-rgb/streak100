@@ -10,7 +10,7 @@ const I18N = {
     pal:'Цветовая гамма',achTitle:'Награды',achEmpty:'Дойди до 100 уровня',lang:'Язык',notif:'Уведомления',notifHint:'Напомнить, если цель не выполнена',
     addTime:'+ время',upd:'Проверить обновления',updNow:'Ищу обновление…',updNew:'Доступна версия',updOk:'У тебя последняя версия',
     ver:'Версия',updDo:'Скачать и установить',health:'Samsung Health',healthOk:'Подключено',syncd:'Синхр. 2 мин назад',sync:'Синхронизировать',syncing:'Синхронизация…',syncNow:'Синхр. только что',beyond:'сверх базы 100',goOn:'База 100 выполнена, серия идёт дальше',secretT:'Тайная награда',secretH:'Скрыта. Продолжай серию',special:'Особые значки',
-    allow:'Разрешить доступ к шагам',healthOff:'Нет доступа',noHealth:'Нужен доступ к шагам (Health Connect). Нажми «Разрешить доступ к шагам».',syncErr:'Не получилось синхронизировать',updDown:'Загрузка',updErr:'Не удалось проверить обновления',updPerm:'Разреши установку из этого приложения и нажми ещё раз',notifOff:'Уведомления выключены в системе.',notifAllow:'Включить',exactOff:'Точное время выключено в системе.',notifTitle:'Серия 100',notifBody:'Цель на сегодня ещё не выполнена. Загляни в приложение.',channelName:'Напоминания о цели',notifAsk:'Разреши уведомления, чтобы получать напоминания.',noHealthApp:'Health Connect не найден на телефоне. Установи или включи его.',histNote:' (доступны только последние 30 дней)'},
+    allow:'Разрешить доступ к шагам',healthOff:'Нет доступа',noHealth:'Нужен доступ к шагам (Health Connect). Нажми «Разрешить доступ к шагам».',syncErr:'Не получилось синхронизировать',updDown:'Загрузка',updErr:'Не удалось проверить обновления',updPerm:'Разреши установку из этого приложения и нажми ещё раз',notifOff:'Уведомления выключены в системе.',notifAllow:'Включить',exactOff:'Точное время выключено в системе.',notifTitle:'Серия 100',notifBody:'Цель на сегодня ещё не выполнена. Загляни в приложение.',channelName:'Напоминания о цели',notifAsk:'Разреши уведомления, чтобы получать напоминания.',noHealthApp:'Health Connect не найден на телефоне. Установи или включи его.',histNote:' (доступны только последние 30 дней)',bgNeeds:'Чтобы шаги проверялись в фоне за 5 минут до напоминания, разреши фоновое чтение шагов.',bgOk:'Шаги проверяются в фоне за 5 минут до каждого напоминания (в 16:55 для 17:00). Если цель уже выполнена, напоминание не придёт.',bgNo:'На этом телефоне Health Connect не читает шаги в фоне. Напоминание придёт без предварительной проверки, шаги обновятся при открытии приложения.'},
   en:{hello:'Hi',helloSub:'Enter a goal code or create your own with “+”.',codePh:'steps 6000 6',start:'Start',
     codeHint:'steps 6000 6: 6 days already done. steps 6000: we take the streak from Samsung Health. steps 6000 0: start from zero.',codeErr:'Invalid code. Example: steps 6000 6',
     goals:'Goals',ach:'Awards',set:'Settings',today:'Today',done:'Done',notDone:'Not yet',
@@ -21,7 +21,7 @@ const I18N = {
     pal:'Colour scheme',achTitle:'Awards',achEmpty:'Reach level 100',lang:'Language',notif:'Notifications',notifHint:'Remind me if the goal is not done',
     addTime:'+ time',upd:'Check for updates',updNow:'Checking for updates…',updNew:'Version available',updOk:'You have the latest version',
     ver:'Version',updDo:'Download and install',health:'Samsung Health',healthOk:'Connected',syncd:'Synced 2 min ago',sync:'Sync now',syncing:'Syncing…',syncNow:'Synced just now',beyond:'beyond the 100 base',goOn:'Base 100 done, the streak goes on',secretT:'Secret award',secretH:'Hidden. Keep the streak going',special:'Special badges',
-    allow:'Allow access to steps',healthOff:'No access',noHealth:'Access to steps (Health Connect) is needed. Tap “Allow access to steps”.',syncErr:'Could not sync',updDown:'Downloading',updErr:'Could not check for updates',updPerm:'Allow installs from this app, then tap again',notifOff:'Notifications are off in system settings.',notifAllow:'Turn on',exactOff:'Exact timing is off in system settings.',notifTitle:'Series 100',notifBody:'Today\'s goal is not done yet. Open the app.',channelName:'Goal reminders',notifAsk:'Allow notifications to get reminders.',noHealthApp:'Health Connect was not found on this phone. Install or enable it.',histNote:' (only the last 30 days are available)'}
+    allow:'Allow access to steps',healthOff:'No access',noHealth:'Access to steps (Health Connect) is needed. Tap “Allow access to steps”.',syncErr:'Could not sync',updDown:'Downloading',updErr:'Could not check for updates',updPerm:'Allow installs from this app, then tap again',notifOff:'Notifications are off in system settings.',notifAllow:'Turn on',exactOff:'Exact timing is off in system settings.',notifTitle:'Series 100',notifBody:'Today\'s goal is not done yet. Open the app.',channelName:'Goal reminders',notifAsk:'Allow notifications to get reminders.',noHealthApp:'Health Connect was not found on this phone. Install or enable it.',histNote:' (only the last 30 days are available)',bgNeeds:'To check steps in the background 5 minutes before a reminder, allow background reading of steps.',bgOk:'Steps are checked in the background 5 minutes before each reminder (16:55 for 17:00). If the goal is already done, no reminder comes.',bgNo:'Health Connect on this phone cannot read steps in the background. The reminder comes without a pre-check, steps update when you open the app.'}
 };
 /* colour schemes: each sets accent pair, wallpaper blobs and the badge hue ramp, for light and dark */
 const PALS={
@@ -48,7 +48,7 @@ const PALS={
 const $=s=>document.querySelector(s), T=()=>I18N[S.lang], esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TABS=['goals','ach','set'];
 const S={lang:'ru',pal:'graphite',goals:[],gi:0,slide:'',dragged:false,syncBusy:false,countFrom:null,tab:'goals',goal:null,sheet:false,sheetMode:'code',err:'',upd:'idle',updInfo:null,updPct:0,times:['17:00'],enter:true,codeVal:'',
-  steps:0,stepsDay:'',hist:{},lastSync:0,health:'unknown',healthWhy:'',histOk:false,notif:'ok',exact:'ok',celebrated:{},awards:[],busy:false};
+  steps:0,stepsDay:'',hist:{},lastSync:0,health:'unknown',healthWhy:'',histOk:false,notif:'ok',exact:'ok',bg:'none',celebrated:{},awards:[],busy:false};
 const DAYN={ru:['вс','пн','вт','ср','чт','пт','сб'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const today=()=>Logic.ymd(new Date());
 const fmtDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?Logic.parseYmd(s).toLocaleDateString(loc()):s;
@@ -181,7 +181,8 @@ function setView(t){
     <div class="set" style="display:block"><div>${t.notif}</div><div class="hint" style="margin:2px 0 10px">${t.notifHint}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${S.times.map((x,k)=>`<span class="time">${x}<button data-act="rm:${k}" aria-label="remove">×</button></span>`).join('')}${S.times.length<6?`<button class="pill press" data-act="addTime">${t.addTime}</button>`:''}</div>
       ${S.notif==='denied'||S.notif==='prompt'?`<div class="hint">${S.notif==='denied'?t.notifOff:t.notifAsk} <button class="pill press" data-act="notifperm">${t.notifAllow}</button></div>`:''}
-      ${S.exact==='denied'?`<div class="hint">${t.exactOff} <button class="pill press" data-act="exact">${t.notifAllow}</button></div>`:''}</div>
+      ${S.exact==='denied'?`<div class="hint">${t.exactOff} <button class="pill press" data-act="exact">${t.notifAllow}</button></div>`:''}
+      ${S.bg==='needs'?`<div class="hint">${t.bgNeeds} <button class="pill press" data-act="bgperm">${t.notifAllow}</button></div>`:S.bg==='ok'?`<div class="hint">${t.bgOk}</div>`:S.bg==='unsupported'?`<div class="hint">${t.bgNo}</div>`:''}</div>
     <div class="set"><span>${t.health}</span><span><span class="badge ${ok?'ok':''}">${ok?t.healthOk:t.healthOff}</span>${ok?'':` <button class="pill press" data-act="perm">${t.allow}</button>`}</span></div></div>
     <div class="card glass rise" style="--i:1"><div class="set"><span>${t.ver}</span><b>${Native.getVersion()}</b></div>
     <div class="hint" id="updmsg" style="min-height:20px;margin:0 0 2px">${msg}</div>
@@ -316,7 +317,8 @@ $('#phone').addEventListener('click',e=>{
   else if(a==='addTime'){pickTime();}
   else if(a==='perm'){doSync(true);}
   else if(a==='notifperm'){Native.notifPermission(true).catch(()=>{}).then(()=>Notify.reschedule()).then(render);}
-  else if(a==='exact'){Native.exactRequest().catch(()=>{});}
+  else if(a==='exact'){Native.openExact().catch(()=>{});}
+  else if(a==='bgperm'){Native.bgRequest().catch(()=>{}).then(()=>Notify.reschedule()).then(render);}
   else if(a==='mark'){if(S.goal&&S.goal.type==='manual'){const td=today();S.goal.log={...S.goal.log,[td]:!S.goal.log[td]};afterChange();render();}}
   else if(a==='goto'){goTo(+arg,+arg>S.gi?'from-r':'from-l');}
   else if(a==='tapbadge'){const b=el.querySelector('svg');b.classList.remove('tap');void b.getBoundingClientRect();b.classList.add('tap');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}}
@@ -335,12 +337,15 @@ let notifChain=Promise.resolve();
 const Notify={reschedule(){notifChain=notifChain.then(Notify.run).catch(()=>{});return notifChain;},async run(){
   try{
     const t=T();
-    if(!S.goals.length||!S.times.length){await Native.notifCancelAll();return;}
+    await Native.notifCancelAll(); // reminders from 1.0.0 lived in the notifications plugin; now native alarms do the check and the reminder
     const perm=await Native.notifPermission(false);
     S.notif=perm==='granted'||perm==='unavailable'?'ok':perm==='denied'?'denied':'prompt';
-    if(S.notif!=='ok'){await Native.notifCancelAll();return;}
-    await Native.notifSchedule(Logic.notifPlan(S.times,new Date(),S.goals.every(g=>g.doneToday)),{title:t.notifTitle,body:t.notifBody,channel:t.channelName});
-    S.exact=await Native.exactStatus();
+    const manual=S.goals.filter(g=>g.type==='manual');
+    await Native.bgConfigure({times:S.goals.length&&S.notif==='ok'?S.times:[],targets:S.goals.filter(g=>g.type==='steps').map(g=>g.target),
+      hasManual:manual.length>0,manualOpen:manual.some(g=>!g.doneToday),day:today(),steps:S.steps,stepsDay:S.stepsDay,title:t.notifTitle,body:t.notifBody,channel:t.channelName});
+    const b=await Native.bgStatus();
+    S.exact=b.exact===false?'denied':'ok';
+    S.bg=b.none?'none':!b.available?'unsupported':b.backgroundGranted?'ok':'needs';
   }catch(_){}}};
 function pickTime(){
   const old=document.getElementById('tpick');if(old)old.remove();
